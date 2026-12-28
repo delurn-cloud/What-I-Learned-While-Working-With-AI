@@ -4,7 +4,7 @@ Our tests were green, and I still had a feeling that the project had accumulated
 
 ## Green tests can hide real layout bugs
 
-The tests that checked layouts at a 125% font size all passed, but they used short sample names like "Sword". When we added tests with data at the longest length the app accepts, three controls broke. A 100-character class name was 580 px wide in a 259 px checkbox. A long set name was 506 px wide in a 251 px combo box. A long stat name was 531 px wide in a 110 px picker.
+Even our layout tests, including the ones run at 125% font, passed, because they used short sample names like "Sword". When we added tests with data at the longest length the app accepts, three controls overflowed. A 100-character class name was 580 px wide in a 259 px checkbox. A long set name was 506 px wide in a 251 px content area inside a 259 px combo box. A long stat name was 531 px wide in a 110 px picker.
 
 The tests had been checking the typical case, but the layout contract has to cover the worst case. We now size to the data's limit or to the worst case its type allows (an `int` can be 11 characters). The tests use that worst-case data.
 
@@ -28,6 +28,6 @@ Several models copied display names such as item and stat names, and rename path
 
 ## Where it ended
 
-The result is 29 fixed, 2 deliberate and 1 open (a manual click-through), with tests up from 1269 to 1291. The new reference system has its own risk: subscriptions to definitions must be released when a reference is removed, and that's the first thing we'll check in the next stage.
+The result is 29 fixed, 2 deliberate and 1 open (a manual click-through); in the final audit-finish stage, tests went from 1269 to 1291. The new reference system has its own risk: subscriptions to definitions must be released when a reference is removed, and that's the first thing we'll check in the next stage.
 
 The lesson isn't to trust AI less. It's to define what correctness means before asking AI to implement it, and then verify that it honored that definition rather than merely producing something that passes.
