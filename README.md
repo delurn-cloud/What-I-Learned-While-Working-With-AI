@@ -31,3 +31,21 @@ Several models copied display names such as item and stat names, and rename path
 The result is 29 fixed, 2 deliberate and 1 open (a manual click-through); over the course of the audit, tests went from 1202 to 1291. The new reference system has its own risk: subscriptions to definitions must be released when a reference is removed, and that's the first thing we'll check in the next stage.
 
 The lesson isn't to trust AI less. It's to define what correctness means before asking AI to implement it, and then verify that it honored that definition rather than merely producing something that passes.
+
+## Addendum: A feature can pass every test and still be unusable
+
+After the audit we built four editors for creatures: families, templates, loot tables and spawn areas. The first one shipped with 1,342 passing tests. When I opened the app to create a template, there was no visible way to do it.
+
+The buttons existed and were wired up. They sat at the very end of a long column, below a full panel of fields, so they were off the screen. The tests had called the code directly, never through the controls, so nothing noticed. The fix was a new kind of test: every command must have a visible, bound control that is enabled only when valid, at the narrow and wide panel widths and at 125% font. A second test creates, applies and deletes an item through the controls themselves.
+
+### Lessons
+
+- **A command that tests can call isn't a command a person can reach.** Test through the interface, not around it.
+- **The person using the app finds placement problems in minutes.** A screenshot and "I'm confused, how do I create a template?" found what 1,342 tests could not.
+- **Ambiguous handoffs get the cheaper reading.** I wrote "a second section or an inner tab", and the agent chose the section. The column grew long again. The fix was a standing rule, "each editor gets its own tab; never extend an existing column", written into the design document so every later handoff inherits it.
+- **Make the agent read the design first and report its interpretations.** Each new editor began with a short report of what the doc defines and what it leaves open. The open points became a list I could check, instead of silent guesses.
+- **Check the whole round trip, including overlaps.** Bind points could be placed on the map but not selected there, so they could only be removed from a list on a different tab. Then a second problem appeared: with the Bind tool active, clicking inside a Location did nothing useful, because the Location box took every click for itself. Both bugs were about what a click reaches, not about the data. The tests now cover place, select and remove, with the thing sitting on top of or inside something else.
+
+Neither bind-point bug showed up in a unit test. I found them by clicking: a yellow diamond that did nothing, and a Location that wouldn't let me place a point inside it. The tests were written after the fix, and each one now guards a click path.
+
+The audit's lesson holds, with a second half: define what correct means, and also define what usable means, then test that.
