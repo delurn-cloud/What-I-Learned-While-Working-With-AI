@@ -28,7 +28,9 @@ Several models copied display names such as item and stat names, and rename path
 
 ## Where it ended
 
-The result is 29 fixed, 2 deliberate and 1 open (a manual click-through); over the course of the audit, tests went from 1202 to 1291. The new reference system has its own risk: subscriptions to definitions must be released when a reference is removed, and that's the first thing we'll check in the next stage.
+The result is 29 fixed, 2 deliberate and 1 left to a manual click-through, which I later counted as done. Over the course of the audit, tests went from 1202 to 1291.
+
+The new reference system had its own risk, so releasing subscriptions to definitions was the first thing we checked next. It found real leaks. `Clear()` on a collection reports no old items, so handlers stayed attached. Editor removals and cascading deletes never unsubscribed. A view-model watch on stat rows was never removed, and an import's row replacement left the old rows subscribed. A review of the fix then caught a command that detached a reference before it knew the removal had happened. Tests for subscription release went from 3 to 22.
 
 The lesson isn't to trust AI less. It's to define what correctness means before asking AI to implement it, and then verify that it honored that definition rather than merely producing something that passes.
 
