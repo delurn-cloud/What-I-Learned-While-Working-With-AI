@@ -49,3 +49,5 @@ The buttons existed and were wired up. They sat at the very end of a long column
 Neither bind-point bug showed up in a unit test. I found them by clicking: a yellow diamond that did nothing, and a Location that wouldn't let me place a point inside it. The tests were written after the fix, and each one now guards a click path.
 
 The audit's lesson holds, with a second half: define what correct means, and also define what usable means, then test that.
+
+The standing rules we ended up with are in [HANDOFF_RULES.md](HANDOFF_RULES.md).
